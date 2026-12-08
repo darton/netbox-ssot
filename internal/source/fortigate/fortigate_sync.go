@@ -228,6 +228,7 @@ func (fs *FortigateSource) syncInterfaces(nbi *inventory.NetboxInventory) error 
 			NBVlan, err := nbi.AddVlan(fs.Ctx, &objects.Vlan{
 				NetboxObject: objects.NetboxObject{
 					Tags: fs.GetSourceTags(),
+          Description: iface.Description,
 				},
 				Status: &objects.VlanStatusActive,
 				Name:   vlanName,
